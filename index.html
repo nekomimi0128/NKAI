@@ -4,13 +4,40 @@
   <meta charset="UTF-8" />
   <title>NKAIチャット</title>
   <style>
-    body { max-width: 600px; margin: 2em auto; font-family: sans-serif; }
-    #chat { border: 1px solid #ccc; padding: 1em; height: 300px; overflow-y: auto; }
-    #userInput { width: 80%; }
-    #sendBtn { width: 18%; }
-    .user { color: blue; }
-    .bot { color: green; }
-  </style>
+    :root {
+      --bg: #272b2e; --panel: #1d2023; --line: #3a4045;
+      --text: #f2f4f6; --sub: #9aa3ab; --accent: #e6c87a;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg); color: var(--text);
+      max-width: 600px; margin: 2em auto; padding: 0 1em;
+      font-family: "BIZ UDGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+    h1 {
+      font-family: var(--mono); font-size: 1.4rem; font-weight: 700;
+      border-bottom: 1px solid var(--line); padding-bottom: 0.4em;
+    }
+    h1::before { content: "$ "; color: var(--accent); }
+    #chat {
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 1em; height: 300px; overflow-y: auto;
+    }
+    #chat p { margin: 0.4em 0; line-height: 1.6; }
+    #userInput {
+      width: 80%; margin-top: 1em; padding: 0.6em;
+      background: var(--panel); border: 1px solid var(--line); color: var(--text);
+      font: inherit;
+    }
+    #sendBtn {
+      width: 18%; padding: 0.6em 0;
+      background: var(--accent); border: 1px solid var(--accent); color: #1d2023;
+      font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .user { color: var(--accent); }
+    .bot { color: var(--text); }
+</style>
 </head>
 <body>
   <h1>NKAIチャット</h1>
